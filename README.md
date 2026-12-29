@@ -46,3 +46,7 @@ Maintainer: Eandab0t.
 ## GitHub-connected audits
 
 [Worker setup](tools/GITHUB-WORKER.md) · [First audit job](https://github.com/Eandab0t/PocketForge/issues/1). Experimental owner-authorized issue queue, pinned baseline runner, sanitized results and no arbitrary remote commands.
+
+## Baseline results and next stage
+
+Three GitHub-connected baseline audits completed (72 PASS, 3 FAIL, 3 INFO across 78 stages). See [reproducibility report](reports/2026-12-28-reproducibility.md). [Advanced pilot](tools/advanced-pilot.py) and [worker v2](tools/github-worker-v2.py) are prepared but unvalidated on-device; they require a deliberate local update. [Next-stage methodology](methodology/next-stage.md). No additional GitHub permissions required.
