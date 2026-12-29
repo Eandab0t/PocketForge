@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Restricted GitHub issue worker; no remote shell commands or auto-updates."""
+import argparse
+import base64
+import getpass
+import hashlib
+import json
+import math
+import os
+import re
+import runpy
+import time
+import urllib.error
+import urllib.request
+import warnings
+from pathlib import Path
+
+REPO_ID = 1508276054
+OWNER_ID = 246592241
+RUNNER_REF = "6bdb5c4637cfc95dca813d48a82ed69a64d8c498"
+RUNNER_BLOB = "9c1769b4c84c20e90db8d9d054da389ef338f5ea"
+JOB = {"schema": 1, "job": "baseline"}
+PREFIX = "[mobile-audit:v1] "
+STATE = Path.home() / ".mobile-audit-worker"
+TOKEN = STATE / "token"
+API = "https://api.github.com"
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+opener = urllib.request.build_opener(NoRedirect())
+
+def api(token, path, method="GET", data=None):
+    if not path.startswith("/") or path.startswith("//"):
+        raise ValueError("invalid API path")
+    payload = None if data is None else json.dumps(data).encode()
+    req = urllib.request.Request(API + path, data=payload, method=method, headers={
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "User-Agent": "mobile-dev-research-worker/0.1",
+    })
+    with opener.open(req, timeout=20) as response:
+        raw = response.read(2_000_001)
+    if len(raw) > 2_000_000:
+        raise ValueError("API response too large")
+    return json.loads(raw) if raw else None
+
+def repo_path(token):
+    repo = api(token, "/repositories/" + str(REPO_ID))
+    name = repo["full_name"]
+    if repo["id"] != REPO_ID or repo["owner"]["id"] != OWNER_ID:
+        raise ValueError("repository identity mismatch")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", name):
+        raise ValueError("invalid repository name")
+    return "/repos/" + name, bool(repo["private"])
+
+def atomic(path, value):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value, indent=2))
+    tmp.replace(path)
+
+def setup():
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", getpass.GetPassWarning)
+        token = getpass.getpass("Fine-grained GitHub token (hidden): ").strip()
+    if not token.startswith("github_pat_"):
+        raise ValueError("use a fine-grained token, not a classic token")
+    user = api(token, "/user")
+    if user["id"] != OWNER_ID:
+        raise ValueError("wrong GitHub account")
+    path, private = repo_path(token)
+    print("Repository:", path, "| private:", private)
+    print("Only test names, statuses, checksums and numeric timings will be posted.")
+    if input("Type YES to allow result uploads to this repository: ") != "YES":
+        return
+    fd = os.open(TOKEN, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write(token)
+    os.chmod(TOKEN, 0o600)
+    atomic(STATE / "consent.json", {"public_allowed": not private})
+    print("Setup complete. Run --once to process a queued audit.")
+
+def allowed(issue):
+    if issue.get("state") != "open" or "pull_request" in issue:
+        return False
+    if issue.get("user", {}).get("id") != OWNER_ID:
+        return False
+    if not issue.get("title", "").startswith(PREFIX):
+        return False
+    try:
+        return json.loads(issue.get("body") or "") == JOB
+    except (TypeError, ValueError):
+        return False
+
+def install_runner(token, base):
+    target = STATE / "runner.py"
+    if not target.exists():
+        data = api(token, base + "/contents/tools/mobile-audit.py?ref=" + RUNNER_REF)
+        if data.get("encoding") != "base64" or data.get("sha") != RUNNER_BLOB:
+            raise ValueError("runner metadata mismatch")
+        raw = base64.b64decode(data["content"])
+        verify(raw)
+        compile(raw, "runner.py", "exec")
+        target.write_bytes(raw)
+    verify(target.read_bytes())
+    return target
+
+def verify(raw):
+    # Verify the exact Git blob, not the current branch.
+    digest = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+    if digest != RUNNER_BLOB:
+        raise ValueError("pinned runner integrity mismatch")
+
+def numeric(x):
+    return type(x) in (int, float) and math.isfinite(x) and 0 <= x <= 1e15
+
+def sanitize(report):
+    rows = []
+    for row in report["results"]:
+        name = row.get("test", "")
+        status = row.get("status")
+        if not re.fullmatch(r"[A-Za-z0-9 /+.-]{1,100}", name):
+            continue
+        if status not in ("PASS", "FAIL", "ERROR", "INFO"):
+            continue
+        out = {"test": name, "status": status}
+        for k in ("n", "checksum", "wall_ms", "cpu_count"):
+            if numeric(row.get(k)):
+                out[k] = row[k]
+        samples = row.get("samples_ms", [])
+        if isinstance(samples, list) and len(samples) <= 20 and all(map(numeric, samples)):
+            if samples:
+                out["samples_ms"] = samples
+        # Parse numeric benchmark records only; never upload raw stdout/stderr.
+        measured = []
+        if isinstance(row.get("output"), str) and "timed workloads" in name or (
+            isinstance(row.get("output"), str) and name.startswith("Node scalar ")):
+            for line in row["output"].splitlines():
+                try:
+                    m = json.loads(line)
+                    if isinstance(m, dict) and set(m) == {"n", "checksum", "ms"} and all(map(numeric, m.values())):
+                        measured.append(m)
+                except (ValueError, TypeError):
+                    pass
+        if measured:
+            out["measurements"] = measured[:20]
+        rows.append(out)
+    return {"runner_blob": RUNNER_BLOB, "complete": bool(report["complete"]),
+            "completed": len(rows), "total": report["total"], "results": rows}
+
+def post(token, base, number, body):
+    api(token, f"{base}/issues/{number}/comments", "POST", {"body": body})
+
+def deliver(token, base, number, result):
+    marker = "<!-- mobile-audit-result-v1 -->"
+    comments = api(token, f"{base}/issues/{number}/comments?per_page=100")
+    already = any(c.get("user", {}).get("id") == OWNER_ID and
+                  (c.get("body") or "").startswith(marker) for c in comments)
+    if not already:
+        text = json.dumps(result, indent=2)
+        if len(text) > 50000:
+            raise ValueError("result too large")
+        post(token, base, number, marker + "\nAudit complete. Sanitized pilot results:\n\n" +
+             chr(96)*3 + "json\n" + text + "\n" + chr(96)*3)
+    api(token, f"{base}/issues/{number}", "PATCH", {"state": "closed"})
+
+def work(token, base):
+    for pending in sorted(STATE.glob("pending-*.json")):
+        number = int(pending.stem.split("-")[-1])
+        deliver(token, base, number, json.loads(pending.read_text()))
+        pending.unlink()
+    issues = api(token, base + "/issues?state=open&sort=created&direction=asc&per_page=100")
+    jobs = [i for i in issues if allowed(i)]
+    if not jobs:
+        print("No queued audit jobs.", flush=True)
+        return False
+    number = jobs[0]["number"]
+    if not allowed(api(token, f"{base}/issues/{number}")):
+        return False
+    runner = install_runner(token, base)
+    post(token, base, number, "Worker started the pinned baseline audit. Progress: 0%.")
+    final = None
+    last = 0
+    def checkpoint(report):
+        nonlocal final, last
+        n, total = report["completed"], report["total"]
+        if report["complete"]:
+            final = sanitize(report)
+            atomic(STATE / f"pending-{number}.json", final)
+        elif n >= last + 5 and n < total:
+            last = n
+            try:
+                post(token, base, number, f"Audit progress: {n}/{total} stages ({n*100//total}%).")
+            except Exception:
+                print("Progress upload unavailable; continuing locally.", flush=True)
+    cwd = Path.cwd()
+    try:
+        runpy.run_path(str(runner), init_globals={"AUDIT_PROGRESS_CALLBACK": checkpoint}, run_name="__main__")
+    finally:
+        os.chdir(cwd)
+    if final is None:
+        raise ValueError("audit did not finish")
+    deliver(token, base, number, final)
+    (STATE / f"pending-{number}.json").unlink()
+    print(f"Audit #{number} uploaded and closed.", flush=True)
+    return True
+
+def main():
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--setup", action="store_true")
+    mode.add_argument("--once", action="store_true")
+    mode.add_argument("--watch", action="store_true")
+    mode.add_argument("--forget", action="store_true")
+    args = parser.parse_args()
+    STATE.mkdir(mode=0o700, exist_ok=True)
+    if args.forget:
+        TOKEN.unlink(missing_ok=True)
+        (STATE / "consent.json").unlink(missing_ok=True)
+        print("Local token removed; revoke it on GitHub as well.")
+        return
+    if args.setup:
+        setup()
+        return
+    if not TOKEN.exists():
+        raise ValueError("run --setup first")
+    token = TOKEN.read_text().strip()
+    base, private = repo_path(token)
+    consent = json.loads((STATE / "consent.json").read_text())
+    if not private and not consent.get("public_allowed"):
+        raise ValueError("repository became public; run --setup to authorize public results")
+    lock = STATE / "worker.lock"
+    lock.mkdir()
+    try:
+        if not args.watch:
+            work(token, base)
+        else:
+            deadline = time.monotonic() + 1200
+            count = 0
+            while time.monotonic() < deadline and count < 3:
+                if work(token, base):
+                    count += 1
+                else:
+                    time.sleep(30)
+    finally:
+        lock.rmdir()
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("Stopped. Completed local checkpoints retained.")
+    except urllib.error.HTTPError as e:
+        print("GitHub request failed:", e.code, "(check permissions or connectivity)")
+        raise SystemExit(1)
+    except Exception as e:
+        print("Worker stopped:", type(e).__name__)
+        raise SystemExit(1)
