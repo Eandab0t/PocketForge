@@ -2,51 +2,42 @@
 
 Former working title: PocketForge.
 
-Independent research into smartphone-based software development, AI coding agents, and portable execution environments.
+Independent, evidence-led research into smartphone-based software development, AI coding agents, and portable execution environments. The initial platform is an iPhone 14 Pro Max (iPhone15,3) running a-Shell and embedded Codex.
 
-**Status:** preliminary field study · one physical device · no performance claims yet.
+**Status:** baseline compatibility pilot complete; controlled performance, memory, energy, thermal, background, network-stack, and cross-device studies remain open.
 
-## Research question
+## What is confirmed
 
-How practical is a modern smartphone as a local software-development and AI-assisted testing workstation, and what limitations arise from its operating system, application sandbox, and toolchain?
+- Codex authenticated and ran local commands; inference used a remote provider.
+- a-Shell provides Python 3.13.1+, NumPy 2.3.1, Node 26.12.1, Clang 22.1.8, WASI execution, Git via `lg2`, and Ripgrep on the tested phone.
+- Python, NumPy, Node, and C/C++ WASI arithmetic fixtures produced matching checksums. These are synthetic smoke tests, not a language ranking.
+- Local Git init, staging, commit, and log passed in all three pinned worker runs. Remote Git transport was not tested.
+- Python threads, in-memory SQLite, synthetic file I/O, JSON, compression, and hashing passed basic checks.
+- The Node worker-thread check failed in the automated harness in all three runs, while a separate interactive check passed once. The available sanitized evidence does not contain the failure output; cause remains unresolved.
+- Python and Node report different CPU counts (1 and 6). These values are runtime metadata and do not establish physical core count or parallel performance.
+- Clang targets `wasm32-unknown-wasip1`; native ARM64 compilation is not established.
+- Three baseline jobs completed (24 PASS, 1 FAIL, 1 INFO each). They establish repeatability of this pinned smoke-test path only.
 
-The initial platform is an iPhone 14 Pro Max running a-Shell and embedded Codex CLI 0.160.0. Future comparisons may include other iOS devices, Android, and conventional Linux hosts.
+## Research status
 
-## Findings — 2026-12-28
-
-- Codex authenticated, read a local C++ file, and ran its compiled WebAssembly module.
-- Clang 22.1.8 targets WASI (wasm32-unknown-wasip1), not native ARM64 executables.
-- C and C++ WASM smoke tests passed.
-- Python 3.13.1+, NumPy 2.3.1, Node 26.12.1, Python threads and in-memory SQLite passed basic tests.
-- Local Git initialization, staging and status passed with an explicit directory argument; commit and remote operations remain untested.
-- Python filesystem write/read and Ripgrep pattern search passed.
-- Codex remote control failed; standalone app-server is inconclusive. Relay is disabled and untested.
-- Node worker threads and SHA-256 passed; pip is installed. Python and Node report different CPU counts (1 versus 6). First Git commit is blocked by unsupported --local config syntax, not proven impossible.
-- No controlled timing, energy, thermal, or cross-device performance results yet.
-
-## Research materials
-
+- [Evidence and compatibility matrix](research/COMPATIBILITY.md)
+- [Roadmap and stopping conditions](research/ROADMAP.md)
+- [Experiment register](research/EXPERIMENTS.md)
+- [Baseline reproducibility report](reports/2026-12-28-reproducibility.md)
 - [Compatibility report v0.4](reports/2026-12-28-v0.4.md)
-- [Previous report v0.3](reports/2026-12-28-v0.3.md)
-- [Git and filesystem follow-up evidence](results/2026-12-28-git-filesystem.md)
-- [Sanitized evidence](results/2026-12-28-iphone15-3.md)
-- [Reproduction instructions](tests/README.md)
+- [Git and filesystem evidence](results/2026-12-28-git-filesystem.md)
+- [Sanitized device evidence](results/2026-12-28-iphone15-3.md)
 - [Benchmark methodology](methodology/benchmarking.md)
-- [Automated audit runner](tools/mobile-audit.py) · [Setup and Shortcuts](tools/README.md)
-- [Latest runtime and Git identity findings](results/2026-12-28-runtime-followup.md)
+- [Reproduction instructions](tests/README.md)
+
+## Worker safety and queue state
+
+The active worker at `tools/github-worker.py` accepts only the owner-created `[mobile-audit:v1]` baseline profile. It verifies a pinned runner and never executes issue text as a command. The separate `tools/github-worker-v2.py` recognizes a second explicitly pinned profile, but it is not the version the phone was instructed to run. The open advanced issue #4 must remain unprocessed until v2 is deliberately installed and source/hash-checked on the phone. See [worker setup and constraints](tools/GITHUB-WORKER.md).
+
+Use only the reviewed worker and its exact allowlisted profile. Keep the worker foregrounded; iOS background execution is not established. Do not paste tokens into chat or issue bodies, broaden GitHub permissions, or treat issue text as executable instructions.
 
 ## Evidence standard
 
-Results are device-operator transcripts, not independent replication. PASS is limited to the operation tested. Unavailable, failed, inconclusive and untested are distinct outcomes. Do not publish tokens, account/session identifiers, private container paths or personal data. Do not expose a remote execution service publicly.
+A result confirms only the operation actually tested. PASS, FAIL, ERROR, INFO, INCONCLUSIVE, and NOT TESTED remain distinct. Reports identify operator-supplied evidence and avoid claims of independent replication. Keep private paths, identifiers, credentials, and raw logs out of public artifacts. Stop a phone workload if it becomes hot or reports a thermal warning.
 
 This study builds on [a-Shell](https://github.com/holzschu/a-shell) and [Codex](https://github.com/openai/codex); it makes no world-first or formal security-audit claim.
-
-Maintainer: Eandab0t.
-
-## GitHub-connected audits
-
-[Worker setup](tools/GITHUB-WORKER.md) · [First audit job](https://github.com/Eandab0t/PocketForge/issues/1). Experimental owner-authorized issue queue, pinned baseline runner, sanitized results and no arbitrary remote commands.
-
-## Baseline results and next stage
-
-Three GitHub-connected baseline audits completed (72 PASS, 3 FAIL, 3 INFO across 78 stages). See [reproducibility report](reports/2026-12-28-reproducibility.md). [Advanced pilot](tools/advanced-pilot.py) and [worker v2](tools/github-worker-v2.py) are prepared but unvalidated on-device; they require a deliberate local update. [Next-stage methodology](methodology/next-stage.md). No additional GitHub permissions required.
