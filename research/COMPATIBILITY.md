@@ -29,3 +29,20 @@
 - `cpu_count` values are runtime reports only. They do not establish usable cores, scheduling policy, or parallel speedup.
 - A package manager being present does not mean arbitrary dependencies install or run.
 - A successful GitHub API transaction does not establish unrestricted network access or safe background operation.
+
+## Upstream implementation notes
+
+The upstream a-Shell Node port documentation describes a specific integration, not necessarily the exact build on this study phone. It reports Node 26.12.1/npm 11.20.0 in full a-Shell, with separate command environments and worker-thread environments. It also documents relevant restrictions: native addons are disabled; Node's WebAssembly and built-in Undici fetch/WebSocket are unavailable in that port; child commands are dispatched through a-Shell's command system rather than OS forks; and only one child command can run at a time. Its simulator and physical-device verification applies to the described upstream build and test fixtures, not automatically to our installed app.
+
+This makes a useful next question more precise: distinguish a Node worker that starts and communicates from CPU parallelism, child-process semantics, and iOS scheduling. The current baseline's command is too small and its sanitized evidence too sparse to diagnose the failure.
+
+Apple documents that iOS background execution is available through selected background modes and scheduled/background task APIs, with the system deciding or limiting execution. A-Shell's generic terminal process is not thereby granted an indefinite background worker. Apple also documents memory-pressure warnings and Jetsam termination; without a validated measurement source on this phone, this project does not assign a process memory limit.
+
+## Primary references
+
+- [a-Shell README](https://github.com/holzschu/a-shell)
+- [a-Shell Node port implementation and verification notes](https://github.com/holzschu/a-shell/blob/master/node/README.md)
+- [Apple: configuring background execution modes](https://developer.apple.com/documentation/xcode/configuring-background-execution-modes)
+- [Apple: choosing background strategies](https://developer.apple.com/documentation/backgroundtasks/choosing-background-strategies-for-your-app)
+- [Apple: memory-use guidance](https://developer.apple.com/documentation/xcode/reducing-your-app-s-memory-use)
+- [Apple: Jetsam event reports](https://developer.apple.com/documentation/xcode/identifying-high-memory-use-with-jetsam-event-reports)
