@@ -90,7 +90,8 @@ def allowed(issue):
     if not issue.get("title", "").startswith(PREFIX):
         return False
     try:
-        return json.loads(issue.get("body") or "") == JOB
+        body = json.loads(issue.get("body") or "")
+        return isinstance(body, dict) and type(body.get("schema")) is int and body == JOB
     except (TypeError, ValueError):
         return False
 
@@ -135,8 +136,8 @@ def sanitize(report):
                 out["samples_ms"] = samples
         # Parse numeric benchmark records only; never upload raw stdout/stderr.
         measured = []
-        if isinstance(row.get("output"), str) and "timed workloads" in name or (
-            isinstance(row.get("output"), str) and name.startswith("Node scalar ")):
+        if isinstance(row.get("output"), str) and (
+            "timed workloads" in name or name.startswith("Node scalar ")):
             for line in row["output"].splitlines():
                 try:
                     m = json.loads(line)
@@ -153,7 +154,16 @@ def sanitize(report):
 def post(token, base, number, body):
     api(token, f"{base}/issues/{number}/comments", "POST", {"body": body})
 
+def check_visibility(token, base):
+    current, private = repo_path(token)
+    consent = json.loads((STATE / "consent.json").read_text())
+    if current != base:
+        raise ValueError("repository renamed; restart worker")
+    if not private and not consent.get("public_allowed"):
+        raise ValueError("public uploads not authorized")
+
 def deliver(token, base, number, result):
+    check_visibility(token, base)
     marker = "<!-- mobile-audit-result-v1 -->"
     comments = api(token, f"{base}/issues/{number}/comments?per_page=100")
     already = any(c.get("user", {}).get("id") == OWNER_ID and
@@ -167,6 +177,7 @@ def deliver(token, base, number, result):
     api(token, f"{base}/issues/{number}", "PATCH", {"state": "closed"})
 
 def work(token, base):
+    check_visibility(token, base)
     for pending in sorted(STATE.glob("pending-*.json")):
         number = int(pending.stem.split("-")[-1])
         deliver(token, base, number, json.loads(pending.read_text()))
@@ -192,6 +203,7 @@ def work(token, base):
         elif n >= last + 5 and n < total:
             last = n
             try:
+                check_visibility(token, base)
                 post(token, base, number, f"Audit progress: {n}/{total} stages ({n*100//total}%).")
             except Exception:
                 print("Progress upload unavailable; continuing locally.", flush=True)
