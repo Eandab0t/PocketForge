@@ -41,6 +41,9 @@ def save(complete=False):
     pointer = BASE / "latest-report.tmp"
     pointer.write_text(json.dumps(payload, indent=2))
     pointer.replace(latest)
+    callback = globals().get("AUDIT_PROGRESS_CALLBACK")
+    if callable(callback):
+        callback(payload)
 
 def show(n, label):
     total = len(tasks)
