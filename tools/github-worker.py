@@ -48,8 +48,22 @@ def api(token, path, method="GET", data=None):
         "Content-Type": "application/json",
         "User-Agent": "mobile-dev-research-worker/0.1",
     })
-    with opener.open(req, timeout=20) as response:
-        raw = response.read(2_000_001)
+    try:
+        with opener.open(req, timeout=20) as response:
+            raw = response.read(2_000_001)
+    except urllib.error.HTTPError as e:
+        print(f"Failed request: {method} {path}", flush=True)
+        for key in ("X-Accepted-GitHub-Permissions", "X-RateLimit-Remaining", "Retry-After"):
+            value = e.headers.get(key)
+            if value is not None:
+                print(f"{key}: {value}", flush=True)
+        try:
+            msg = json.loads(e.read(8192)).get("message", "")
+            if isinstance(msg, str):
+                print("GitHub message:", msg.replace(token, "[redacted]")[:300], flush=True)
+        except (ValueError, AttributeError):
+            pass
+        raise
     if len(raw) > 2_000_000:
         raise ValueError("API response too large")
     return json.loads(raw) if raw else None
