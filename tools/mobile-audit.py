@@ -37,19 +37,27 @@ def save(complete=False):
     tmp = REPORT.with_suffix(".tmp")
     tmp.write_text(json.dumps(payload, indent=2))
     tmp.replace(REPORT)
+    latest = BASE / "latest-report.json"
+    pointer = BASE / "latest-report.tmp"
+    pointer.write_text(json.dumps(payload, indent=2))
+    pointer.replace(latest)
 
 def show(n, label):
     total = len(tasks)
     fill = n * 24 // total
     print(f"[{'#'*fill}{'-'*(24-fill)}] {n}/{total} {n*100//total}% {label}", flush=True)
     if IOS:
-        os.system("progress " + str(n) + "/" + str(total) + " " +
-                  shlex.quote(label) + " >/dev/null 2>&1")
+        try:
+            os.system("progress " + str(n) + "/" + str(total) + " " +
+                      shlex.quote(label) + " >/dev/null 2>&1")
+        except Exception:
+            pass
 
 def command(args, expected=None, cwd=None):
     # a-Shell dispatches shell commands through its embedded runtime.
     out = ROOT / "command-output.txt"
     old = Path.cwd()
+    out.unlink(missing_ok=True)
     try:
         if cwd is not None:
             os.chdir(cwd)
@@ -216,4 +224,4 @@ for name, fn in tasks:
 save(True)
 print("REPORT:", REPORT, flush=True)
 print("Completed stages:", len(rows), "PASS:", sum(r["status"]=="PASS" for r in rows),
-      "Non-pass:", sum(r["status"]!="PASS" for r in rows), flush=True)
+      "Failures/errors:", sum(r["status"] in ("FAIL","ERROR") for r in rows), flush=True)
