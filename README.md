@@ -1,4 +1,6 @@
-# PocketForge
+# Mobile Development Research
+
+Former working title: PocketForge.
 
 Independent research into smartphone-based software development, AI coding agents, and portable execution environments.
 
@@ -16,13 +18,16 @@ The initial platform is an iPhone 14 Pro Max running a-Shell and embedded Codex 
 - Clang 22.1.8 targets WASI (wasm32-unknown-wasip1), not native ARM64 executables.
 - C and C++ WASM smoke tests passed.
 - Python 3.13.1+, NumPy 2.3.1, Node 26.12.1, Python threads and in-memory SQLite passed basic tests.
-- Git tools are present; local repository initialization is pending a corrected command.
+- Local Git initialization, staging and status passed with an explicit directory argument; commit and remote operations remain untested.
+- Python filesystem write/read and Ripgrep pattern search passed.
 - Codex remote control failed; standalone app-server is inconclusive. Relay is disabled and untested.
 - No controlled timing, energy, thermal, or cross-device performance results yet.
 
 ## Research materials
 
-- [Compatibility report v0.3](reports/2026-12-28-v0.3.md)
+- [Compatibility report v0.4](reports/2026-12-28-v0.4.md)
+- [Previous report v0.3](reports/2026-12-28-v0.3.md)
+- [Git and filesystem follow-up evidence](results/2026-12-28-git-filesystem.md)
 - [Sanitized evidence](results/2026-12-28-iphone15-3.md)
 - [Reproduction instructions](tests/README.md)
 - [Benchmark methodology](methodology/benchmarking.md)
