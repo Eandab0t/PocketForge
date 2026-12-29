@@ -21,6 +21,7 @@ The initial platform is an iPhone 14 Pro Max running a-Shell and embedded Codex 
 - Local Git initialization, staging and status passed with an explicit directory argument; commit and remote operations remain untested.
 - Python filesystem write/read and Ripgrep pattern search passed.
 - Codex remote control failed; standalone app-server is inconclusive. Relay is disabled and untested.
+- Node worker threads and SHA-256 passed; pip is installed. Python and Node report different CPU counts (1 versus 6). First Git commit is blocked by unsupported --local config syntax, not proven impossible.
 - No controlled timing, energy, thermal, or cross-device performance results yet.
 
 ## Research materials
@@ -31,6 +32,8 @@ The initial platform is an iPhone 14 Pro Max running a-Shell and embedded Codex 
 - [Sanitized evidence](results/2026-12-28-iphone15-3.md)
 - [Reproduction instructions](tests/README.md)
 - [Benchmark methodology](methodology/benchmarking.md)
+- [Automated audit runner](tools/mobile-audit.py) · [Setup and Shortcuts](tools/README.md)
+- [Latest runtime and Git identity findings](results/2026-12-28-runtime-followup.md)
 
 ## Evidence standard
 
