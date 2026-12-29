@@ -1,0 +1,36 @@
+# PocketForge
+
+Independent research into smartphone-based software development, AI coding agents, and portable execution environments.
+
+**Status:** preliminary field study · one physical device · no performance claims yet.
+
+## Research question
+
+How practical is a modern smartphone as a local software-development and AI-assisted testing workstation, and what limitations arise from its operating system, application sandbox, and toolchain?
+
+The initial platform is an iPhone 14 Pro Max running a-Shell and embedded Codex CLI 0.160.0. Future comparisons may include other iOS devices, Android, and conventional Linux hosts.
+
+## Findings — 2026-12-28
+
+- Codex authenticated, read a local C++ file, and ran its compiled WebAssembly module.
+- Clang 22.1.8 targets WASI (wasm32-unknown-wasip1), not native ARM64 executables.
+- C and C++ WASM smoke tests passed.
+- Python 3.13.1+, NumPy 2.3.1, Node 26.12.1, Python threads and in-memory SQLite passed basic tests.
+- Git tools are present; local repository initialization is pending a corrected command.
+- Codex remote control failed; standalone app-server is inconclusive. Relay is disabled and untested.
+- No controlled timing, energy, thermal, or cross-device performance results yet.
+
+## Research materials
+
+- [Compatibility report v0.3](reports/2026-12-28-v0.3.md)
+- [Sanitized evidence](results/2026-12-28-iphone15-3.md)
+- [Reproduction instructions](tests/README.md)
+- [Benchmark methodology](methodology/benchmarking.md)
+
+## Evidence standard
+
+Results are device-operator transcripts, not independent replication. PASS is limited to the operation tested. Unavailable, failed, inconclusive and untested are distinct outcomes. Do not publish tokens, account/session identifiers, private container paths or personal data. Do not expose a remote execution service publicly.
+
+This study builds on [a-Shell](https://github.com/holzschu/a-shell) and [Codex](https://github.com/openai/codex); it makes no world-first or formal security-audit claim.
+
+Maintainer: Eandab0t.
