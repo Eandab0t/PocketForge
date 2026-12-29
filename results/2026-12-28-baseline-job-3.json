@@ -1,0 +1,428 @@
+{
+  "runner_blob": "9c1769b4c84c20e90db8d9d054da389ef338f5ea",
+  "complete": true,
+  "completed": 26,
+  "total": 26,
+  "results": [
+    {
+      "test": "Python / CPU metadata",
+      "status": "INFO",
+      "wall_ms": 0.012,
+      "cpu_count": 1
+    },
+    {
+      "test": "Python package manager",
+      "status": "PASS",
+      "wall_ms": 339.731
+    },
+    {
+      "test": "Python threading",
+      "status": "PASS",
+      "wall_ms": 0.408
+    },
+    {
+      "test": "Python SQLite",
+      "status": "PASS",
+      "wall_ms": 15.837
+    },
+    {
+      "test": "Python file IO",
+      "status": "PASS",
+      "wall_ms": 9.778
+    },
+    {
+      "test": "Python JSON",
+      "status": "PASS",
+      "wall_ms": 27.883
+    },
+    {
+      "test": "Python compression",
+      "status": "PASS",
+      "wall_ms": 14.637
+    },
+    {
+      "test": "Python SHA256",
+      "status": "PASS",
+      "wall_ms": 0.019
+    },
+    {
+      "test": "Node version",
+      "status": "PASS",
+      "wall_ms": 7.708
+    },
+    {
+      "test": "Node worker thread",
+      "status": "FAIL",
+      "wall_ms": 69.113
+    },
+    {
+      "test": "Ripgrep search",
+      "status": "PASS",
+      "wall_ms": 12.65
+    },
+    {
+      "test": "Git local commit workflow",
+      "status": "PASS",
+      "wall_ms": 112.344
+    },
+    {
+      "test": "Clang target",
+      "status": "PASS",
+      "wall_ms": 8.89
+    },
+    {
+      "test": "C WASI compile",
+      "status": "PASS",
+      "wall_ms": 61.78
+    },
+    {
+      "test": "C++ WASI compile",
+      "status": "PASS",
+      "wall_ms": 92.707
+    },
+    {
+      "test": "Python scalar 100000",
+      "status": "PASS",
+      "n": 100000,
+      "checksum": 51031728,
+      "wall_ms": 52.092,
+      "samples_ms": [
+        8.74304212629795,
+        8.259250083938241,
+        8.261000039055943,
+        8.260750211775303,
+        8.258041925728321
+      ]
+    },
+    {
+      "test": "NumPy vector 100000",
+      "status": "PASS",
+      "n": 100000,
+      "checksum": 51031728,
+      "wall_ms": 0.801,
+      "samples_ms": [
+        0.10704109445214272,
+        0.10316586121916771,
+        0.1016249880194664,
+        0.10133301839232445,
+        0.10091601870954037
+      ]
+    },
+    {
+      "test": "Node scalar 100000",
+      "status": "PASS",
+      "wall_ms": 81.524,
+      "measurements": [
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 2.155958
+        },
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 2.181708
+        },
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 2.145792
+        },
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 2.1885
+        },
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 2.144625
+        }
+      ]
+    },
+    {
+      "test": "Python scalar 1000000",
+      "status": "PASS",
+      "n": 1000000,
+      "checksum": 511370976,
+      "wall_ms": 496.489,
+      "samples_ms": [
+        82.71108381450176,
+        82.81937497667968,
+        82.7109171077609,
+        82.6001251116395,
+        82.83212501555681
+      ]
+    },
+    {
+      "test": "NumPy vector 1000000",
+      "status": "PASS",
+      "n": 1000000,
+      "checksum": 511370976,
+      "wall_ms": 9.504,
+      "samples_ms": [
+        1.2867080513387918,
+        1.2150420807301998,
+        1.159708946943283,
+        1.1817498598247766,
+        1.1609161738306284
+      ]
+    },
+    {
+      "test": "Node scalar 1000000",
+      "status": "PASS",
+      "wall_ms": 201.661,
+      "measurements": [
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 21.483708
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 21.454208
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 21.463375
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 21.476458
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 21.470542
+        }
+      ]
+    },
+    {
+      "test": "Python scalar 5000000",
+      "status": "PASS",
+      "n": 5000000,
+      "checksum": 2557420128,
+      "wall_ms": 2480.665,
+      "samples_ms": [
+        413.4487500414252,
+        413.4861659258604,
+        413.59570901840925,
+        413.34712505340576,
+        413.2892501074821
+      ]
+    },
+    {
+      "test": "NumPy vector 5000000",
+      "status": "PASS",
+      "n": 5000000,
+      "checksum": 2557420128,
+      "wall_ms": 57.449,
+      "samples_ms": [
+        7.197082974016666,
+        5.582540994510055,
+        5.951959174126387,
+        5.656958092004061,
+        5.9357089921832085
+      ]
+    },
+    {
+      "test": "Node scalar 5000000",
+      "status": "PASS",
+      "wall_ms": 746.633,
+      "measurements": [
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 111.687458
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 111.870875
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 112.290375
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 112.614583
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 111.936125
+        }
+      ]
+    },
+    {
+      "test": "C WASI timed workloads",
+      "status": "PASS",
+      "wall_ms": 55.786,
+      "measurements": [
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 0.120117
+        },
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 0.100098
+        },
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 0.140137
+        },
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 0.140137
+        },
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 0.099854
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 1.040039
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 0.840088
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 0.459717
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 0.459961
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 0.459961
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 2.360107
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 2.26001
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 2.26001
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 2.279785
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 2.280029
+        }
+      ]
+    },
+    {
+      "test": "C++ WASI timed workloads",
+      "status": "PASS",
+      "wall_ms": 54.604,
+      "measurements": [
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 0.100098
+        },
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 0.120117
+        },
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 0.120117
+        },
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 0.099854
+        },
+        {
+          "n": 100000,
+          "checksum": 51031728,
+          "ms": 0.100098
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 0.97998
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 0.939941
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 0.460205
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 0.439941
+        },
+        {
+          "n": 1000000,
+          "checksum": 511370976,
+          "ms": 0.5
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 2.26001
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 2.23999
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 2.260254
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 2.26001
+        },
+        {
+          "n": 5000000,
+          "checksum": 2557420128,
+          "ms": 2.280029
+        }
+      ]
+    }
+  ]
+}
