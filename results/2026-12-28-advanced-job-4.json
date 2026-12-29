@@ -1,0 +1,228 @@
+{
+  "source_issue": 4,
+  "source_url": "https://github.com/Eandab0t/PocketForge/issues/4",
+  "completed_at_utc": "2026-12-29T04:47:29Z",
+  "job": "advanced",
+  "runner_blob": "869c9b5f812c9716ca0c778ccac62b14fb910081",
+  "complete": true,
+  "completed": 18,
+  "total": 18,
+  "results": [
+    {
+      "test": "NumPy FFT inverse",
+      "status": "PASS",
+      "n": 4096,
+      "samples_ms": [
+        0.164292,
+        0.159,
+        0.153792,
+        0.152875,
+        0.152083
+      ]
+    },
+    {
+      "test": "NumPy FIR reduction",
+      "status": "PASS",
+      "n": 4096,
+      "samples_ms": [
+        0.100208,
+        0.106583,
+        0.096708,
+        0.09625,
+        0.096042
+      ]
+    },
+    {
+      "test": "SQLite insert/query",
+      "status": "PASS",
+      "n": 131072,
+      "samples_ms": [
+        84.966791,
+        48.885959,
+        48.795917,
+        48.900208,
+        48.846
+      ]
+    },
+    {
+      "test": "NumPy FIR reduction",
+      "status": "PASS",
+      "n": 131072,
+      "samples_ms": [
+        3.008375,
+        2.969792,
+        2.984625,
+        2.969291,
+        2.987125
+      ]
+    },
+    {
+      "test": "SQLite insert/query",
+      "status": "PASS",
+      "n": 4096,
+      "samples_ms": [
+        1.575459,
+        1.5395,
+        1.5585,
+        1.528042,
+        1.532375
+      ]
+    },
+    {
+      "test": "Binary file read/write/hash",
+      "status": "PASS",
+      "n": 131072,
+      "samples_ms": [
+        8.216875,
+        7.085667,
+        5.412334,
+        5.162083,
+        4.99925
+      ]
+    },
+    {
+      "test": "JSON encode/decode",
+      "status": "PASS",
+      "n": 32768,
+      "samples_ms": [
+        5.891916,
+        5.197791,
+        4.910291,
+        4.601292,
+        4.375292
+      ]
+    },
+    {
+      "test": "NumPy FFT inverse",
+      "status": "PASS",
+      "n": 32768,
+      "samples_ms": [
+        1.423042,
+        1.405,
+        1.398875,
+        1.344,
+        1.371625
+      ]
+    },
+    {
+      "test": "Python FIR reduction",
+      "status": "PASS",
+      "n": 4096,
+      "samples_ms": [
+        0.529666,
+        0.514666,
+        0.513958,
+        0.515292,
+        0.527417
+      ]
+    },
+    {
+      "test": "NumPy FIR reduction",
+      "status": "PASS",
+      "n": 32768,
+      "samples_ms": [
+        0.795166,
+        0.769958,
+        0.770375,
+        0.780167,
+        0.771167
+      ]
+    },
+    {
+      "test": "NumPy FFT inverse",
+      "status": "PASS",
+      "n": 131072,
+      "samples_ms": [
+        12.576333,
+        9.518875,
+        8.638125,
+        7.656709,
+        6.862042
+      ]
+    },
+    {
+      "test": "Python FIR reduction",
+      "status": "PASS",
+      "n": 131072,
+      "samples_ms": [
+        15.621166,
+        15.306292,
+        15.310042,
+        15.271417,
+        15.266875
+      ]
+    },
+    {
+      "test": "Binary file read/write/hash",
+      "status": "PASS",
+      "n": 32768,
+      "samples_ms": [
+        0.682667,
+        0.672042,
+        0.670917,
+        0.657167,
+        0.698
+      ]
+    },
+    {
+      "test": "Python FIR reduction",
+      "status": "PASS",
+      "n": 32768,
+      "samples_ms": [
+        3.8355,
+        3.805334,
+        3.847542,
+        3.840084,
+        3.82025
+      ]
+    },
+    {
+      "test": "JSON encode/decode",
+      "status": "PASS",
+      "n": 131072,
+      "samples_ms": [
+        13.893417,
+        13.824834,
+        13.880625,
+        13.818208,
+        13.832291
+      ]
+    },
+    {
+      "test": "Binary file read/write/hash",
+      "status": "PASS",
+      "n": 4096,
+      "samples_ms": [
+        0.778292,
+        0.854875,
+        0.699292,
+        0.750083,
+        0.677125
+      ]
+    },
+    {
+      "test": "SQLite insert/query",
+      "status": "PASS",
+      "n": 32768,
+      "samples_ms": [
+        17.004584,
+        14.163375,
+        12.530458,
+        12.164125,
+        12.094792
+      ]
+    },
+    {
+      "test": "JSON encode/decode",
+      "status": "PASS",
+      "n": 4096,
+      "samples_ms": [
+        0.446792,
+        0.448166,
+        0.437167,
+        0.437292,
+        0.437041
+      ]
+    }
+  ]
+}

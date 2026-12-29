@@ -4,7 +4,7 @@ Former working title: PocketForge.
 
 Independent, evidence-led research into smartphone-based software development, AI coding agents, and portable execution environments. The initial platform is an iPhone 14 Pro Max (iPhone15,3) running a-Shell and embedded Codex.
 
-**Status:** baseline compatibility pilot complete; controlled performance, memory, energy, thermal, background, network-stack, and cross-device studies remain open.
+**Status:** baseline and first bounded workload pilots completed; controlled performance, memory, energy, thermal, background, network-stack, and cross-device studies remain open.
 
 ## What is confirmed
 
@@ -13,16 +13,17 @@ Independent, evidence-led research into smartphone-based software development, A
 - Python, NumPy, Node, and C/C++ WASI arithmetic fixtures produced matching checksums. These are synthetic smoke tests, not a language ranking.
 - Local Git init, staging, commit, and log passed in all three pinned worker runs. Remote Git transport was not tested.
 - Python threads, in-memory SQLite, synthetic file I/O, JSON, compression, and hashing passed basic checks.
-- The Node worker-thread check failed in the automated harness in all three runs, while a separate interactive check passed once. The available sanitized evidence does not contain the failure output; cause remains unresolved.
+- The Node worker-thread check failed in the automated harness in all three baseline runs, while a separate interactive check passed once. The available sanitized evidence does not contain the failure output; cause remains unresolved.
 - Python and Node report different CPU counts (1 and 6). These values are runtime metadata and do not establish physical core count or parallel performance.
 - Clang targets `wasm32-unknown-wasip1`; native ARM64 compilation is not established.
-- Three baseline jobs completed (24 PASS, 1 FAIL, 1 INFO each). They establish repeatability of this pinned smoke-test path only.
+- Three baseline jobs completed (24 PASS, 1 FAIL, 1 INFO each). The first advanced workload pilot completed 18/18 stages with checksums/numerical validation passing. It measured synthetic FIR, FFT, JSON, SQLite, and file/hash workloads, not an end-to-end application.
 
 ## Research status
 
 - [Evidence and compatibility matrix](research/COMPATIBILITY.md)
 - [Roadmap and stopping conditions](research/ROADMAP.md)
 - [Experiment register](research/EXPERIMENTS.md)
+- [Advanced workload pilot](reports/2026-12-28-advanced-pilot.md)
 - [Baseline reproducibility report](reports/2026-12-28-reproducibility.md)
 - [Compatibility report v0.4](reports/2026-12-28-v0.4.md)
 - [Git and filesystem evidence](results/2026-12-28-git-filesystem.md)
@@ -32,7 +33,7 @@ Independent, evidence-led research into smartphone-based software development, A
 
 ## Worker safety and queue state
 
-The active worker at `tools/github-worker.py` accepts only the owner-created `[mobile-audit:v1]` baseline profile. It verifies a pinned runner and never executes issue text as a command. The separate `tools/github-worker-v2.py` recognizes a second explicitly pinned profile, but it is not the version the phone was instructed to run. The open advanced issue #4 must remain unprocessed until v2 is deliberately installed and source/hash-checked on the phone. See [worker setup and constraints](tools/GITHUB-WORKER.md).
+The v1 worker accepts only the owner-created `[mobile-audit:v1]` baseline profile. The separately reviewed v2 worker accepts only its two pinned schemas: baseline and advanced. Both verify runner pins and never execute issue text as a command. Job #4 completed with the pinned advanced runner; a single repeat is queued as #5. Do not run more than one worker at a time. A lock error means a worker may already be active or an earlier run may have left a lock directory. See [worker setup and constraints](tools/GITHUB-WORKER.md).
 
 Use only the reviewed worker and its exact allowlisted profile. Keep the worker foregrounded; iOS background execution is not established. Do not paste tokens into chat or issue bodies, broaden GitHub permissions, or treat issue text as executable instructions.
 
