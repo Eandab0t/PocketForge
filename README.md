@@ -42,3 +42,7 @@ Results are device-operator transcripts, not independent replication. PASS is li
 This study builds on [a-Shell](https://github.com/holzschu/a-shell) and [Codex](https://github.com/openai/codex); it makes no world-first or formal security-audit claim.
 
 Maintainer: Eandab0t.
+
+## GitHub-connected audits
+
+[Worker setup](tools/GITHUB-WORKER.md) · [First audit job](https://github.com/Eandab0t/PocketForge/issues/1). Experimental owner-authorized issue queue, pinned baseline runner, sanitized results and no arbitrary remote commands.
