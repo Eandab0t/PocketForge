@@ -8,6 +8,9 @@ import json
 import math
 import os
 import re
+import shlex
+import sys
+import tempfile
 import runpy
 import time
 import urllib.error
@@ -21,7 +24,11 @@ RUNNER_REF = "6bdb5c4637cfc95dca813d48a82ed69a64d8c498"
 RUNNER_BLOB = "9c1769b4c84c20e90db8d9d054da389ef338f5ea"
 JOB = {"schema": 1, "job": "baseline"}
 PREFIX = "[mobile-audit:v1] "
-STATE = Path.home() / ".mobile-audit-worker"
+# Use app-private Library outside the Files-visible Documents folder.
+if sys.platform == "ios":
+    STATE = Path(__file__).resolve().parent.parent / "Library" / "MobileAuditWorker"
+else:
+    STATE = Path.home() / ".mobile-audit-worker"
 TOKEN = STATE / "token"
 API = "https://api.github.com"
 
@@ -61,12 +68,38 @@ def atomic(path, value):
     tmp.write_text(json.dumps(value, indent=2))
     tmp.replace(path)
 
-def setup():
-    with warnings.catch_warnings():
-        warnings.simplefilter("error", getpass.GetPassWarning)
-        token = getpass.getpass("Fine-grained GitHub token (hidden): ").strip()
+def clipboard_token():
+    print("Switch to GitHub, copy your fine-grained token, then return here.")
+    input("Press Return when the token is on the clipboard: ")
+    fd, filename = tempfile.mkstemp(prefix="clipboard-", dir=STATE)
+    os.close(fd)
+    p = Path(filename)
+    try:
+        status = os.system("pbpaste > " + shlex.quote(str(p)))
+        if status != 0:
+            raise PermissionError("clipboard read failed")
+        token = p.read_text().strip()
+    finally:
+        p.unlink(missing_ok=True)
+    if os.system("echo clipboard-cleared | pbcopy") != 0:
+        print("Clipboard clear failed; copy ordinary text to replace the token.")
+    return token
+
+def setup(use_clipboard=False):
+    print("Step 1/3: Read token locally.", flush=True)
+    if use_clipboard:
+        token = clipboard_token()
+    else:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", getpass.GetPassWarning)
+            try:
+                token = getpass.getpass("Fine-grained GitHub token (hidden): ").strip()
+            except (OSError, getpass.GetPassWarning):
+                print("Hidden input unavailable. Run --setup-clipboard instead.")
+                return
     if not token.startswith("github_pat_"):
         raise ValueError("use a fine-grained token, not a classic token")
+    print("Step 2/3: Verify GitHub account and repository.", flush=True)
     user = api(token, "/user")
     if user["id"] != OWNER_ID:
         raise ValueError("wrong GitHub account")
@@ -75,10 +108,14 @@ def setup():
     print("Only test names, statuses, checksums and numeric timings will be posted.")
     if input("Type YES to allow result uploads to this repository: ") != "YES":
         return
-    fd = os.open(TOKEN, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    print("Step 3/3: Save local credentials.", flush=True)
+    TOKEN.unlink(missing_ok=True)
+    fd = os.open(TOKEN, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(fd, "w") as f:
         f.write(token)
-    os.chmod(TOKEN, 0o600)
+    if TOKEN.stat().st_mode & 0o077:
+        TOKEN.unlink(missing_ok=True)
+        raise PermissionError("private token file mode unavailable")
     atomic(STATE / "consent.json", {"public_allowed": not private})
     print("Setup complete. Run --once to process a queued audit.")
 
@@ -223,18 +260,25 @@ def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--setup", action="store_true")
+    mode.add_argument("--setup-clipboard", action="store_true")
     mode.add_argument("--once", action="store_true")
     mode.add_argument("--watch", action="store_true")
     mode.add_argument("--forget", action="store_true")
     args = parser.parse_args()
-    STATE.mkdir(mode=0o700, exist_ok=True)
+    if sys.platform == "ios" and not STATE.parent.is_dir():
+        raise PermissionError("app Library not found; install worker directly in ~/Documents")
+    try:
+        STATE.mkdir(mode=0o700, exist_ok=True)
+    except PermissionError:
+        print("Cannot write worker state directory (before token input).")
+        raise
     if args.forget:
         TOKEN.unlink(missing_ok=True)
         (STATE / "consent.json").unlink(missing_ok=True)
         print("Local token removed; revoke it on GitHub as well.")
         return
-    if args.setup:
-        setup()
+    if args.setup or args.setup_clipboard:
+        setup(args.setup_clipboard)
         return
     if not TOKEN.exists():
         raise ValueError("run --setup first")
@@ -266,6 +310,9 @@ if __name__ == "__main__":
         print("Stopped. Completed local checkpoints retained.")
     except urllib.error.HTTPError as e:
         print("GitHub request failed:", e.code, "(check permissions or connectivity)")
+        raise SystemExit(1)
+    except PermissionError as e:
+        print("Worker permission error:", e.errno if e.errno is not None else "local access denied")
         raise SystemExit(1)
     except Exception as e:
         print("Worker stopped:", type(e).__name__)
