@@ -34,7 +34,7 @@ Independent, evidence-led research into smartphone-based software development, A
 
 ## Worker safety and queue state
 
-The v1 worker accepts only the owner-created `[mobile-audit:v1]` baseline profile. The separately reviewed v2 worker accepts only its two pinned schemas: baseline and advanced. Both verify runner pins and never execute issue text as a command. Advanced jobs #4 and #5 completed. The v2 worker uses one shared lock directory across versions; `FileExistsError` means another run holds it or a prior abrupt stop left a lock behind. Do not run more than one worker at a time. See [worker setup and constraints](tools/GITHUB-WORKER.md).
+The v1 worker accepts only the owner-created `[mobile-audit:v1]` baseline profile. The separately reviewed v2 worker accepts only its two pinned schemas: baseline and advanced. Both verify runner pins and never execute issue text as a command. Advanced jobs #4 and #5 completed. The workers share one lock directory; a duplicate-lock condition now prints recovery guidance and never removes a lock it did not acquire. Do not run more than one worker at a time. See [worker setup and constraints](tools/GITHUB-WORKER.md).
 
 Use only the reviewed worker and its exact allowlisted profile. Keep the worker foregrounded; iOS background execution is not established. Do not paste tokens into chat or issue bodies, broaden GitHub permissions, or treat issue text as executable instructions.
 

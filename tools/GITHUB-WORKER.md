@@ -28,3 +28,8 @@ For iOS 27 Shortcuts, try a-Shell Execute Long Command with python3 ~/Documents/
 ## Limitations
 
 Worker and checkpoint integration are committed but have not run on the physical device. GitHub network/token setup, iOS embedded command execution from Python, and long-running Shortcuts require validation. No persistent iOS daemon or remote shell. GitHub does not automatically cause ChatGPT to review results; the user may ask for a review or enable a scheduled review separately. Pilot timings do not constitute a controlled comparative study.
+
+
+## Lock recovery
+
+The v1 and v2 scripts use the same app-private `worker.lock` directory so they cannot process jobs concurrently. If a run prints that the lock already exists, first stop any active `--watch` or `--once` session. Only when no worker is running, remove the stale empty lock with `rmdir ~/Library/MobileAuditWorker/worker.lock`. Do not use recursive deletion. A setup prompt is separate from worker locking; do not rerun setup when the local token is already configured.

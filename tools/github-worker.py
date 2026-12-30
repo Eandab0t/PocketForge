@@ -302,7 +302,11 @@ def main():
     if not private and not consent.get("public_allowed"):
         raise ValueError("repository became public; run --setup to authorize public results")
     lock = STATE / "worker.lock"
-    lock.mkdir()
+    try:
+        lock.mkdir()
+    except FileExistsError:
+        print("Worker lock already exists. A worker may still be active; stop it before retrying. Remove an empty stale lock only after confirming no worker is running.")
+        return
     try:
         if not args.watch:
             work(token, base)
