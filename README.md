@@ -4,7 +4,7 @@ Former working title: PocketForge.
 
 Independent, evidence-led research into smartphone-based software development, AI coding agents, and portable execution environments. The initial platform is an iPhone 14 Pro Max (iPhone15,3) running a-Shell and embedded Codex.
 
-**Status:** baseline and first bounded workload pilots completed; controlled performance, memory, energy, thermal, background, network-stack, and cross-device studies remain open.
+**Status:** baseline compatibility and two bounded workload pilot runs completed; controlled performance, memory, energy, thermal, background, network-stack, and cross-device studies remain open.
 
 ## What is confirmed
 
@@ -16,7 +16,7 @@ Independent, evidence-led research into smartphone-based software development, A
 - The Node worker-thread check failed in the automated harness in all three baseline runs, while a separate interactive check passed once. The available sanitized evidence does not contain the failure output; cause remains unresolved.
 - Python and Node report different CPU counts (1 and 6). These values are runtime metadata and do not establish physical core count or parallel performance.
 - Clang targets `wasm32-unknown-wasip1`; native ARM64 compilation is not established.
-- Three baseline jobs completed (24 PASS, 1 FAIL, 1 INFO each). The first advanced workload pilot completed 18/18 stages with checksums/numerical validation passing. It measured synthetic FIR, FFT, JSON, SQLite, and file/hash workloads, not an end-to-end application.
+- Three baseline jobs completed (24 PASS, 1 FAIL, 1 INFO each). Two advanced workload jobs each completed 18/18 stages with correctness checks passing. Their timing repeats are similar for many CPU and JSON measurements, while small file and some SQLite measurements vary.
 
 ## Research status
 
@@ -24,6 +24,7 @@ Independent, evidence-led research into smartphone-based software development, A
 - [Roadmap and stopping conditions](research/ROADMAP.md)
 - [Experiment register](research/EXPERIMENTS.md)
 - [Advanced workload pilot](reports/2026-12-28-advanced-pilot.md)
+- [Advanced repeat comparison](reports/2026-12-29-advanced-repeat.md)
 - [Baseline reproducibility report](reports/2026-12-28-reproducibility.md)
 - [Compatibility report v0.4](reports/2026-12-28-v0.4.md)
 - [Git and filesystem evidence](results/2026-12-28-git-filesystem.md)
@@ -33,7 +34,7 @@ Independent, evidence-led research into smartphone-based software development, A
 
 ## Worker safety and queue state
 
-The v1 worker accepts only the owner-created `[mobile-audit:v1]` baseline profile. The separately reviewed v2 worker accepts only its two pinned schemas: baseline and advanced. Both verify runner pins and never execute issue text as a command. Job #4 completed with the pinned advanced runner; a single repeat is queued as #5. Do not run more than one worker at a time. A lock error means a worker may already be active or an earlier run may have left a lock directory. See [worker setup and constraints](tools/GITHUB-WORKER.md).
+The v1 worker accepts only the owner-created `[mobile-audit:v1]` baseline profile. The separately reviewed v2 worker accepts only its two pinned schemas: baseline and advanced. Both verify runner pins and never execute issue text as a command. Advanced jobs #4 and #5 completed. The v2 worker uses one shared lock directory across versions; `FileExistsError` means another run holds it or a prior abrupt stop left a lock behind. Do not run more than one worker at a time. See [worker setup and constraints](tools/GITHUB-WORKER.md).
 
 Use only the reviewed worker and its exact allowlisted profile. Keep the worker foregrounded; iOS background execution is not established. Do not paste tokens into chat or issue bodies, broaden GitHub permissions, or treat issue text as executable instructions.
 

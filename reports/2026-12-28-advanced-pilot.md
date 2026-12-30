@@ -17,7 +17,7 @@ The pinned advanced runner (`869c9b5f812c9716ca0c778ccac62b14fb910081`) complete
 
 ## Interpretation
 
-- The FIR checksum validation passed in both implementations at every size. NumPy’s median was about 5.3×, 5.0×, and 5.1× faster than the Python scalar implementation at the three sizes in this one run. This supports only this implementation and input. The NumPy timing includes converting the prebuilt Python list to an int64 array; input generation is outside both timers.
+- The FIR checksum validation passed in both implementations at every size. NumPy's median was about 5.3×, 5.0×, and 5.1× faster than the Python scalar implementation at the three sizes in this one run. This supports only this implementation and input. The NumPy timing includes converting the prebuilt Python list to an int64 array; input generation is outside both timers.
 - The FFT round trip checked numerical reconstruction error inside each call. At 131,072 elements, the five samples ranged from 6.86 to 12.58 ms. SQLite at 131,072 ranged from 48.80 to 84.97 ms. Binary file read/write/hash also varied with size and sample. These spreads make a repeat useful; the cause is unknown.
 - The database is in-memory SQLite. The binary file is a temporary synthetic file read back and hashed without `fsync`; these figures are not durable storage throughput.
 - Import/setup and input generation are outside the per-workload timer. This is not app launch or end-to-end project latency.
@@ -25,4 +25,4 @@ The pinned advanced runner (`869c9b5f812c9716ca0c778ccac62b14fb910081`) complete
 
 ## Follow-up
 
-A second run of the same pinned advanced profile is queued as job #5. Compare per-workload medians and sample spreads, preserving the single-run figures above. If variability persists, revise the benchmark to separate conversion/setup, warm state, and storage cache effects before making broader claims.
+Job #5 repeated the exact profile. See the [two-run comparison](2026-12-29-advanced-repeat.md).
