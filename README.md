@@ -4,7 +4,7 @@ Former working title: PocketForge.
 
 Independent, evidence-led research into smartphone-based software development, AI coding agents, and portable execution environments. The initial platform is an iPhone 14 Pro Max (iPhone15,3) running a-Shell and embedded Codex.
 
-**Status:** baseline compatibility and two bounded workload pilot runs completed; controlled performance, memory, energy, thermal, background, network-stack, and cross-device studies remain open.
+**Status:** baseline compatibility and two bounded workload pilot runs completed; controlled performance, memory, energy, thermal, network-stack, and cross-device studies remain open; a bounded background-audio smoke test is operator-confirmed, with controlled background reliability tests still open.
 
 ## What is confirmed
 
@@ -18,11 +18,14 @@ Independent, evidence-led research into smartphone-based software development, A
 - Clang targets `wasm32-unknown-wasip1`; native ARM64 compilation is not established.
 - Three baseline jobs completed (24 PASS, 1 FAIL, 1 INFO each). Two advanced workload jobs each completed 18/18 stages with correctness checks passing. Their timing repeats are similar for many CPU and JSON measurements, while small file and some SQLite measurements vary.
 
+- A five-minute a-Shell BatteryBot V5 background-audio pilot was reported successful by the operator. Continuous execution, audio coexistence, causality, and longer-duration reliability are not independently verified.
+
 ## Research status
 
 - [Evidence and compatibility matrix](research/COMPATIBILITY.md)
 - [Roadmap and stopping conditions](research/ROADMAP.md)
 - [Experiment register](research/EXPERIMENTS.md)
+- [Background audio pilot](reports/2026-12-31-background-audio-pilot.md)
 - [Advanced workload pilot](reports/2026-12-28-advanced-pilot.md)
 - [Advanced repeat comparison](reports/2026-12-29-advanced-repeat.md)
 - [Baseline reproducibility report](reports/2026-12-28-reproducibility.md)
@@ -36,7 +39,7 @@ Independent, evidence-led research into smartphone-based software development, A
 
 The v1 worker accepts only the owner-created `[mobile-audit:v1]` baseline profile. The separately reviewed v2 worker accepts only its two pinned schemas: baseline and advanced. Both verify runner pins and never execute issue text as a command. Advanced jobs #4 and #5 completed. The workers share one lock directory; a duplicate-lock condition now prints recovery guidance and never removes a lock it did not acquire. Do not run more than one worker at a time. See [worker setup and constraints](tools/GITHUB-WORKER.md).
 
-Use only the reviewed worker and its exact allowlisted profile. Keep the worker foregrounded; iOS background execution is not established. Do not paste tokens into chat or issue bodies, broaden GitHub permissions, or treat issue text as executable instructions.
+Use only the reviewed worker and its exact allowlisted profile. Keep the worker foregrounded; the limited BatteryBot pilot does not establish background execution for this worker. Do not paste tokens into chat or issue bodies, broaden GitHub permissions, or treat issue text as executable instructions.
 
 ## Evidence standard
 
