@@ -26,11 +26,16 @@ Independent, evidence-led research into smartphone-based software development, A
 
 - EanHost iOS V3 successfully served a live read-only dashboard on phone loopback; operator screenshot showed 58 requests, 232 samples and 19 minutes of reported uptime. Independent LAN access remains untested.
 
+- Four V3/V4 loopback sessions completed a combined 150 minutes with 1804 samples, zero missed slots and 266/268 HTTP 200 responses (two 404s). V4 hour included operator-reported multitasking; no isolated energy attribution.
+- Controller Alpha 0.1 completed 1085 cooperative service ticks in 15 minutes with zero recorded missed ticks; one service stopped independently. Independent OS processes remain untested.
+- Sequential Python, Node, C/WASM and Lua integer benchmarks returned 36/36 expected checksums. Relay command presence was observed; remote execution was not tested.
+
 ## Research status
 
 - [Evidence and compatibility matrix](research/COMPATIBILITY.md)
 - [Roadmap and stopping conditions](research/ROADMAP.md)
 - [Experiment register](research/EXPERIMENTS.md)
+- [Mobile controller, V4 soak and runtime benchmark report](reports/2027-01-01-mobile-controller-and-runtime-benchmarks.md)
 - [iOS localhost HTTP server pilot](reports/2026-12-31-ios-http-server-pilot.md)
 - [Short hashing workload pilot](reports/2026-12-31-mobile-probe-work-pilot.md)
 - [30-minute instrumented mobile probe](reports/2026-12-31-mobile-probe-30min.md)
