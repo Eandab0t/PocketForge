@@ -14,8 +14,9 @@ This register separates completed evidence from planned or blocked experiments.
 | IOS-API-01 | GitHub issue worker API lifecycle | PASS for baseline and advanced jobs | Confirms fixed repository API calls using configured local worker credentials; says nothing about other destinations. |
 | IOS-ADV-01 | Advanced FIR, FFT, JSON, SQLite, file/hash pilot | 18/18 PASS in job #4 | Correctness checks passed; per-sample timings recorded. |
 | IOS-ADV-02 | Exact advanced profile repeat | 18/18 PASS in job #5 | Many larger CPU/JSON medians were similar; tiny file and parts of SQLite remain variable. |
-
 | IOS-BG-PILOT-01 | Five-minute BatteryBot V5 background audio trial | PASS (operator-reported smoke test) | [Pilot report](../reports/2026-12-31-background-audio-pilot.md); individual lock/music conditions and continuous execution not independently logged. |
+
+| IOS-BG-MUSIC-01 | BatteryBot V5 coexistence with intermittent music playback/use | PASS (operator-reported) | [Follow-up observation](../reports/2026-12-31-background-audio-pilot.md#follow-up-observation-music-coexistence); duration, app, transition details and continuous connectivity not instrumented. |
 
 ## Next experiments
 
