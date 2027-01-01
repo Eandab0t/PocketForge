@@ -24,11 +24,14 @@ Independent, evidence-led research into smartphone-based software development, A
 
 - An operator-shortened 10-minute Mobile Probe V1 light-work trial logged 11 hashing bursts (median 2.53 GB/s on repeated buffers), 11 nominal thermal samples and 4/4 successful HTTPS requests. Battery gauge remained 45%; incremental energy, screen conditions and sustained throughput remain unverified.
 
+- EanHost iOS V3 successfully served a live read-only dashboard on phone loopback; operator screenshot showed 58 requests, 232 samples and 19 minutes of reported uptime. Independent LAN access remains untested.
+
 ## Research status
 
 - [Evidence and compatibility matrix](research/COMPATIBILITY.md)
 - [Roadmap and stopping conditions](research/ROADMAP.md)
 - [Experiment register](research/EXPERIMENTS.md)
+- [iOS localhost HTTP server pilot](reports/2026-12-31-ios-http-server-pilot.md)
 - [Short hashing workload pilot](reports/2026-12-31-mobile-probe-work-pilot.md)
 - [30-minute instrumented mobile probe](reports/2026-12-31-mobile-probe-30min.md)
 - [Background audio pilot](reports/2026-12-31-background-audio-pilot.md)
