@@ -30,6 +30,8 @@ Independent, evidence-led research into smartphone-based software development, A
 - Controller Alpha 0.1 completed 1085 cooperative service ticks in 15 minutes with zero recorded missed ticks; one service stopped independently. Independent OS processes remain untested.
 - Sequential Python, Node, C/WASM and Lua integer benchmarks returned 36/36 expected checksums. Relay command presence was observed; remote execution was not tested.
 
+- Controller Alpha 0.2 operator export reports 7/7 lifecycle/soak checks and 9/9 cooperative benchmark checksums; no missed sensor or service slots in the scheduled ten-minute soak. Independent runtime isolation remains untested.
+
 ## Research status
 
 - [Evidence and compatibility matrix](research/COMPATIBILITY.md)
