@@ -28,7 +28,21 @@ Alpha 0.1 operator-run JSONL: 180 periodic samples, three action records, one no
 | Auditor demo | 193 | 0 | 0.004122 |
 | Hash worker demo | 892 | 0 | 0.184611 |
 
-1085 total ticks. Controller reported 6.345514 s process CPU (~0.705% single-core equivalent), peak scheduler lateness 53.749667 ms. Battery gauge 80% throughout; charging and low-power states changed, so no energy attribution. These are cooperative services sharing a Python interpreter, not independently isolated OS processes. No evidence of running arbitrary existing bot scripts, hard resource limits, remote control or mixed-language concurrent workloads. Alpha 0.2 persistent panel exists as a separate prototype; its full device lifecycle/soak validation is not established by this log.
+1085 total ticks. Controller reported 6.345514 s process CPU (~0.705% single-core equivalent), peak scheduler lateness 53.749667 ms. Battery gauge 80% throughout; charging and low-power states changed, so no energy attribution. These are cooperative services sharing a Python interpreter, not independently isolated OS processes. No evidence of running arbitrary existing bot scripts, hard resource limits, remote control or mixed-language concurrent workloads. Alpha 0.2 persistent panel exists as a separate prototype; its full device lifecycle/soak validation is not established by this log; see the subsequent IOS-CTRL-COOP-02 operator export.
+
+## IOS-CTRL-COOP-02: Alpha 0.2 built-in soak and cooperative benchmark
+
+Operator-pasted panel JSON, last_test UTC 2027-01-01T21:34:51.729Z, mode soak, reason completed. Seven reported checks passed: concurrent progress (6 / 11 cumulative ticks), independent stop (audit stopped, hash progressed), restart (audit resumed), intentional exception containment, SHA-256 fixture, scheduled ten-minute soak progress and missed-slot check (sensor 0, audit 0, hash 0). These are built-in test outcomes, not independently replayed traces. Exact screen state, power/thermal history, full elapsed time, app build and device-side source hashes were not supplied.
+
+The same export contains nine cooperative Python recurrence trials, all matching the expected checksums. The two pasted JSON objects repeat the same nine trials and the previous terminal transcript; count each only once (nine new trials, 45 unique reported phone benchmark trials including IOS-LANG-01).
+
+| Iterations | Cooperative active ms (all three) | Median active ms | Prior direct Python wall ms (median) | Descriptive ratio |
+|---:|---|---:|---:|---:|
+| 10000 | 3.1532, 8.2740, 3.5168 | 3.5168 | 2.054 | 1.712 |
+| 100000 | 49.4423, 51.5363, 42.3393 | 49.4423 | 20.544 | 2.407 |
+| 1000000 | 494.0445, 481.7541, 532.3253 | 494.0445 | 203.847 | 2.424 |
+
+The cooperative export labels the metric active_ms, not total completion latency or process CPU time. Ratios are descriptive, not isolated scheduler overhead: exact loop implementation, timing boundaries, chunk sizes, background load, and power state may differ. A matched same-session test should run the identical inner loop in direct and cooperative modes, alternating order, recording active elapsed, total elapsed, process CPU, chunks/yields and scheduler lateness; vary bounded chunk size while checking responsiveness. Keep Python for control until a representative service demonstrates a benefit from another runtime. No evidence of OS process isolation, native crash containment, arbitrary blocking-script safety, or simultaneous mixed-language execution. No raw private transcript published.
 
 ## IOS-LANG-01: sequential multi-runtime integer recurrence
 
