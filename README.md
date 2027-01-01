@@ -22,11 +22,14 @@ Independent, evidence-led research into smartphone-based software development, A
 
 - A 30-minute Mobile Probe V1 instrumented trial completed 31/31 scheduled samples and 10/10 observed HTTPS requests with native audio active at all samples. The operator reported gaming, web browsing, Discord and music playback during the run. Battery readings declined from 50% to 45% for combined use; exact screen-state timeline and matched energy control remain unmeasured.
 
+- An operator-shortened 10-minute Mobile Probe V1 light-work trial logged 11 hashing bursts (median 2.53 GB/s on repeated buffers), 11 nominal thermal samples and 4/4 successful HTTPS requests. Battery gauge remained 45%; incremental energy, screen conditions and sustained throughput remain unverified.
+
 ## Research status
 
 - [Evidence and compatibility matrix](research/COMPATIBILITY.md)
 - [Roadmap and stopping conditions](research/ROADMAP.md)
 - [Experiment register](research/EXPERIMENTS.md)
+- [Short hashing workload pilot](reports/2026-12-31-mobile-probe-work-pilot.md)
 - [30-minute instrumented mobile probe](reports/2026-12-31-mobile-probe-30min.md)
 - [Background audio pilot](reports/2026-12-31-background-audio-pilot.md)
 - [Advanced workload pilot](reports/2026-12-28-advanced-pilot.md)
