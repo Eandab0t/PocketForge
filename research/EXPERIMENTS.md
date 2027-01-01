@@ -20,6 +20,8 @@ This register separates completed evidence from planned or blocked experiments.
 
 | IOS-BG-WORK-PILOT-01 | 3-second hashing bursts, partial 60 min trial | 11 observed bursts completed; operator stopped early | [Report](../reports/2026-12-31-mobile-probe-work-pilot.md): 603 s recorded, 82.53 GB cumulative in-memory hashing, median 2.53 GB/s, 45% reported charge throughout; no end record or independent digest validation. |
 
+| IOS-HTTP-LOCAL-01 | EanHost iOS V3 loopback dashboard | PASS (screenshot + operator report) | [Pilot report](../reports/2026-12-31-ios-http-server-pilot.md): 1159 s uptime, 58 requests, sample 232, fresh data, nominal thermal. LAN/locked-screen inbound requests not yet verified. |
+
 ## Next experiments
 
 | ID | Experiment | Scope / guardrail | State |
