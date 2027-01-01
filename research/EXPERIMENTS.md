@@ -15,8 +15,7 @@ This register separates completed evidence from planned or blocked experiments.
 | IOS-ADV-01 | Advanced FIR, FFT, JSON, SQLite, file/hash pilot | 18/18 PASS in job #4 | Correctness checks passed; per-sample timings recorded. |
 | IOS-ADV-02 | Exact advanced profile repeat | 18/18 PASS in job #5 | Many larger CPU/JSON medians were similar; tiny file and parts of SQLite remain variable. |
 | IOS-BG-PILOT-01 | Five-minute BatteryBot V5 background audio trial | PASS (operator-reported smoke test) | [Pilot report](../reports/2026-12-31-background-audio-pilot.md); individual lock/music conditions and continuous execution not independently logged. |
-
-| IOS-BG-MUSIC-01 | BatteryBot V5 coexistence with intermittent music playback/use | PASS (operator-reported) | [Follow-up observation](../reports/2026-12-31-background-audio-pilot.md#follow-up-observation-music-coexistence); duration, app, transition details and continuous connectivity not instrumented. |
+| IOS-BG-MUSIC-01 | BatteryBot V5 coexistence with music during screen-off/on transitions | PASS (operator-reported) | [Follow-up observation](../reports/2026-12-31-background-audio-pilot.md#follow-up-observation-music-coexistence); duration, app, transition details and continuous connectivity not instrumented. |
 
 ## Next experiments
 
@@ -29,6 +28,8 @@ This register separates completed evidence from planned or blocked experiments.
 | IOS-NET-01 | Fixed-host DNS/TLS/HTTP behavior | Explicit host allowlist and synthetic payloads; exclude credentials | Not run. |
 | IOS-MEM-01 | Peak process/app memory | Validate measurement source before collecting | Not run. |
 | IOS-BG-01 | Controlled background and interruption recovery | Matched audio-on/off supervised trials, disposable checkpoint data, separate music and lock outcomes, battery/thermal stop rules | Not run; preliminary IOS-BG-PILOT-01 reported successful. |
+| IOS-BG-ENERGY-01/02 | Exploratory drain and matched battery comparison | [Energy protocol](../methodology/background-power.md); unplugged, compare matched sessions | Planned; no readings yet. |
+| IOS-BG-WORK-01 | Background useful-work throughput | [Workload protocol](../methodology/background-power.md); bounded duty cycles, correctness and thermal stop conditions | Planned; no throughput readings yet. |
 | REF-LINUX-01 | Native Linux comparison | Same script/input/validation, separate native target | No reference data available. |
 | REF-ANDROID-01 | Android comparison | Same script/input/validation, record runtime/OS/device | No reference data available. |
 
