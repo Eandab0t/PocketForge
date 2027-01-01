@@ -20,7 +20,7 @@ Independent, evidence-led research into smartphone-based software development, A
 
 - A five-minute a-Shell BatteryBot V5 background-audio pilot was reported successful by the operator. A subsequent operator report also confirms observed coexistence with music playback during screen-off/on transitions; continuity, transition counts, causality, and longer-duration reliability remain unverified.
 
-- A 30-minute Mobile Probe V1 instrumented trial completed 31/31 scheduled samples and 10/10 observed HTTPS requests with native audio active at all samples. Battery readings declined from 50% to 45%; screen state and matched energy control are not yet established.
+- A 30-minute Mobile Probe V1 instrumented trial completed 31/31 scheduled samples and 10/10 observed HTTPS requests with native audio active at all samples. The operator reported gaming, web browsing, Discord and music playback during the run. Battery readings declined from 50% to 45% for combined use; exact screen-state timeline and matched energy control remain unmeasured.
 
 ## Research status
 
