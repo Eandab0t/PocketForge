@@ -6,6 +6,10 @@
 
 The operator ran BatteryBot V5 in a-Shell on their iPhone, with a manually entered Discord bot token. After a requested five-minute background trial involving locking the phone and testing other audio, the operator reported: "Yeah. It worked." This is evidence of a successful practical smoke test, not a timestamped record of uninterrupted execution, exact battery changes, music coexistence, or all test conditions. The individual conditions were not separately logged. The project baseline device is an iPhone 14 Pro Max; exact OS/app versions and hardware identity were not independently re-recorded for this trial. The prior crash traceback identifies embedded Python 3.13.
 
+## Follow-up observation: music coexistence
+
+**Experiment IOS-BG-MUSIC-01 — PASS (operator-reported).** The operator subsequently reported: "I’ve tested it while playing music and it’s working, off and on". This establishes practical coexistence with music during intermittent playback/use on the tested setup. Exact music app, trial duration, number of transitions, and whether “off and on” refers to music playback or test sessions were not specified. Uninterrupted gateway connectivity and absence of brief audio interruptions remain unmeasured. This is an additional observation, not independent replication.
+
 ## Implementation examined
 
 The generated BatteryBot V5 source (local filename `batterybot_v5.py`, SHA-256 `fe5101a4b9c507b7e35f77df87b66fe56b08fbe99ce6782b97ce73b99f572d5c`) was inspected. The installed copy was not independently hashed on the phone. Source is not bundled with this documentation-only change.
@@ -28,7 +32,7 @@ This changes background execution from wholly untested to **limited operator-con
 
 1. Record OS/a-Shell/Python versions, power state, network and fixture hash; use a disposable test bot and keep tokens local.
 2. Repeat short supervised trials with audio disabled and enabled under identical screen-lock and app-switch conditions. Record monotonic checkpoints, externally observed presence, and disconnect/reconnect events; cached presence alone is insufficient.
-3. Separately test another audio app, lock, audio interruptions and Wi-Fi/cellular transitions. Log whether music and bot continue; do not infer this from a generic success report.
+3. Repeat the successful operator-reported music coexistence trial with named audio apps and timestamped start/stop events; separately test screen lock, audio interruptions and Wi-Fi/cellular transitions. Log whether music and bot continue.
 4. Extend to 30 and 60 minutes only after repeat short trials. Measure battery drain against a comparable no-audio control before considering longer runs. Stop on heat, thermal warning, unexpected audio interference, or excessive drain.
 5. Sanitize evidence, report each outcome separately, and never treat the workaround as guaranteed background scheduling.
 
