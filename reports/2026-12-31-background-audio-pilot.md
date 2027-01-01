@@ -10,6 +10,10 @@ The operator ran BatteryBot V5 in a-Shell on their iPhone, with a manually enter
 
 **Experiment IOS-BG-MUSIC-01 — PASS (operator-reported).** The operator subsequently reported: "I’ve tested it while playing music and it’s working, off and on". This establishes practical coexistence with music during intermittent playback/use on the tested setup. Exact music app, trial duration, number of transitions, and whether “off and on” refers to music playback or test sessions were not specified. Uninterrupted gateway connectivity and absence of brief audio interruptions remain unmeasured. This is an additional observation, not independent replication.
 
+## Follow-up observation: music coexistence
+
+The operator subsequently reported: "I’ve tested it while playing music and it’s working, off and on". This supports practical coexistence with music playback on the tested setup (IOS-BG-MUSIC-01, operator-reported PASS for observed coexistence). The phrase "off and on" is retained verbatim: whether it refers to toggling music, intermittent testing, or intermittent bot availability is not yet resolved. No exact duration, audio app, transition count, heartbeat log or independently observed continuity was supplied. This does not establish uninterrupted reliability.
+
 ## Implementation examined
 
 The generated BatteryBot V5 source (local filename `batterybot_v5.py`, SHA-256 `fe5101a4b9c507b7e35f77df87b66fe56b08fbe99ce6782b97ce73b99f572d5c`) was inspected. The installed copy was not independently hashed on the phone. Source is not bundled with this documentation-only change.
