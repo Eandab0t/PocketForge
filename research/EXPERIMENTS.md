@@ -28,6 +28,8 @@ This register separates completed evidence from planned or blocked experiments.
 | IOS-LANG-01 | Sequential integer recurrence across four runtimes | PASS for reported checksums | [Report](../reports/2027-01-01-mobile-controller-and-runtime-benchmarks.md): 36/36 matches; timing limitations, no concurrent runtime claim. |
 | IOS-RELAY-01 | Relay command availability | INFO | Command recognized; not enabled or tested. |
 
+| IOS-CTRL-COOP-02 | Alpha 0.2 built-in lifecycle/soak and cooperative recurrence | PASS for reported checks | [Report](../reports/2027-01-01-mobile-controller-and-runtime-benchmarks.md#ios-ctrl-coop-02-alpha-02-built-in-soak-and-cooperative-benchmark): 7/7 checks, 9/9 checksums, zero reported missed slots; active timing not matched scheduler overhead. |
+
 ## Next experiments
 
 | ID | Experiment | Scope / guardrail | State |
