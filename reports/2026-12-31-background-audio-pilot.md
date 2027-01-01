@@ -8,11 +8,7 @@ The operator ran BatteryBot V5 in a-Shell on their iPhone, with a manually enter
 
 ## Follow-up observation: music coexistence
 
-**Experiment IOS-BG-MUSIC-01 — PASS (operator-reported).** The operator subsequently reported: "I’ve tested it while playing music and it’s working, off and on". This establishes practical coexistence with music during intermittent playback/use on the tested setup. Exact music app, trial duration, number of transitions, and whether “off and on” refers to music playback or test sessions were not specified. Uninterrupted gateway connectivity and absence of brief audio interruptions remain unmeasured. This is an additional observation, not independent replication.
-
-## Follow-up observation: music coexistence
-
-The operator subsequently reported: "I’ve tested it while playing music and it’s working, off and on". This supports practical coexistence with music playback on the tested setup (IOS-BG-MUSIC-01, operator-reported PASS for observed coexistence). The phrase "off and on" is retained verbatim: whether it refers to toggling music, intermittent testing, or intermittent bot availability is not yet resolved. No exact duration, audio app, transition count, heartbeat log or independently observed continuity was supplied. This does not establish uninterrupted reliability.
+**IOS-BG-MUSIC-01 — PASS (operator-reported).** The operator reported that BatteryBot V5 worked while playing music, then clarified that “off and on” referred to the screen, not intermittent bot availability or music playback. Observed coexistence during screen-off/on transitions is therefore confirmed for this setup by operator report. Exact duration, app, transition count, and continuous gateway connectivity were not instrumented. This is an additional observation, not independent replication.
 
 ## Implementation examined
 
@@ -33,6 +29,8 @@ An earlier attempt to launch V5 produced a fatal Python runtime reconfiguration 
 This changes background execution from wholly untested to **limited operator-confirmed feasibility** for this specific workload. It does not establish an always-on daemon, unrestricted iOS execution, causality of the audio workaround, suitability for the GitHub research worker, battery cost, or App Store distribution compliance. MixWithOthers requests audio coexistence; other apps and interruptions can still change behavior. iOS can suspend/terminate the app. Background audio is intended for legitimate playback; this experiment is not a recommended production background service design. Keep the reviewed research worker foregrounded.
 
 ## Follow-up protocol (not yet run)
+
+See [background energy and useful-work protocol](../methodology/background-power.md) for the next controlled measurements.
 
 1. Record OS/a-Shell/Python versions, power state, network and fixture hash; use a disposable test bot and keep tokens local.
 2. Repeat short supervised trials with audio disabled and enabled under identical screen-lock and app-switch conditions. Record monotonic checkpoints, externally observed presence, and disconnect/reconnect events; cached presence alone is insufficient.
