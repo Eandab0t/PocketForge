@@ -18,7 +18,7 @@ Independent, evidence-led research into smartphone-based software development, A
 - Clang targets `wasm32-unknown-wasip1`; native ARM64 compilation is not established.
 - Three baseline jobs completed (24 PASS, 1 FAIL, 1 INFO each). Two advanced workload jobs each completed 18/18 stages with correctness checks passing. Their timing repeats are similar for many CPU and JSON measurements, while small file and some SQLite measurements vary.
 
-- A five-minute a-Shell BatteryBot V5 background-audio pilot was reported successful by the operator. Continuous execution, audio coexistence, causality, and longer-duration reliability are not independently verified.
+- A five-minute a-Shell BatteryBot V5 background-audio pilot was reported successful by the operator. A subsequent operator report also confirms observed coexistence with music playback; continuity, exact transition behavior, causality, and longer-duration reliability remain unverified.
 
 ## Research status
 
