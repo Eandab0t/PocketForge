@@ -12,7 +12,7 @@ This roadmap prioritizes decisions that affect real use of iPhone development to
 | 5. Dependencies and networking | Which packages and network workflows work? | Isolated package and fixed-host network reports | Exact versions, host scope, install/transport outcome; no secrets in evidence | Open |
 | 6. Project-specific workloads | Which constraints matter to Fusion Studio and EanHost? | DSP, file pipeline, JSON, SQLite and worker prototypes | Inputs and output checks fixed; distinguish CPU, I/O, and setup cost | FIR/FFT and data/service primitives piloted; project-scale cases open |
 | 7. Reference systems | Which results generalize beyond this phone? | Linux and Android comparison reports | Same source, input, validation, toolchain details, and separate execution targets | Blocked: no reference run collected |
-| 8. Background reliability | What survives app switching, lock, and interruption? | Recovery and checkpoint report | Explicitly supervised short trials; no daemon assumption | Open |
+| 8. Background reliability | What survives app switching, lock, and interruption? | Recovery and checkpoint report | Explicitly supervised short trials with audio-on/off control; no daemon assumption | [Five-minute operator-reported pilot](../reports/2026-12-31-background-audio-pilot.md) complete; controlled reliability studies open |
 
 ## Priority order
 
